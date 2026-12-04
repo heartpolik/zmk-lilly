@@ -3,18 +3,31 @@
 # Two keyboards are built from the same config:
 #   lily58_*              - right half has a rotary encoder
 #   lily58_*_no_encoders  - no encoders (snippets/no-encoders)
+# The BLE name comes from the left (central) half only, so each of the three
+# keyboards gets its own left build; right halves are shared per variant.
+# Names must have no spaces: cmake-args is word-split by the CI shell.
+# Left builds carry ZMK Studio (USB only) instead of the no-encoders snippet: the CI
+# takes one snippet per build, and left_overlay already disables both encoders.
 include:
   - board: nice_nano//zmk
     shield: lily58_left
-    artifact-name: lily58_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_KEYBOARD_NAME=\"Lily-Enc\"
+    artifact-name: lily58_left_Lily-Enc
   - board: nice_nano//zmk
     shield: lily58_right
     artifact-name: lily58_right
 
   - board: nice_nano//zmk
     shield: lily58_left
-    snippet: no-encoders
-    artifact-name: lily58_left_no_encoders
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_KEYBOARD_NAME=\"Lily-Slim\"
+    artifact-name: lily58_left_Lily-Slim
+  - board: nice_nano//zmk
+    shield: lily58_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_KEYBOARD_NAME=\"Lily-Fat\"
+    artifact-name: lily58_left_Lily-Fat
   - board: nice_nano//zmk
     shield: lily58_right
     snippet: no-encoders
