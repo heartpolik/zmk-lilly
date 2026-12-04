@@ -1,0 +1,27 @@
+# keymap-drawer config. Regenerate docs/keymap.svg:
+#   keymap -c docs/keymap-drawer.yaml parse -z config/lily58.keymap -l Base Win LO HI Cfg WinLO WinHI \
+#     | keymap -c docs/keymap-drawer.yaml draw - > docs/keymap.svg
+parse_config:
+  raw_binding_map:
+    '&bracket_btn': {t: '[', s: ']'}
+    '&grv_tild_btn': {t: '`', s: '~'}
+    '&comment_line': {t: /, s: Cmd+/}
+    '&comment_line_win': {t: /, s: Ctrl+/}
+    '&space_ret_btn': {t: SPACE, s: RET}
+    '&space_ret_win': {t: SPACE, s: RET}
+    '&soft_off': 'OFF'
+    '&studio_unlock': Studio unlock
+    '&win_tl': Snap ↖
+    '&win_tr': Snap ↗
+    '&win_bl': Snap ↙
+    '&win_br': Snap ↘
+    '&go 0': {t: Base, type: held}
+    '&go 2': {t: LO, type: held}
+    '&go 3': {t: HI, type: held}
+    '&go 4': {t: Cfg, type: held}
+    '&mkp MB1': L click
+    '&mkp MB2': R click
+    '&mmv MOVE_UP': Mouse ↑
+    '&mmv MOVE_DOWN': Mouse ↓
+    '&mmv MOVE_LEFT': Mouse ←
+    '&mmv MOVE_RIGHT': Mouse →
